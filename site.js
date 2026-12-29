@@ -6,15 +6,34 @@
   document.querySelectorAll("[data-cfg]").forEach(el => { const v = c[el.dataset.cfg]; if (v) el.textContent = v; });
   document.querySelectorAll("[data-mail]").forEach(el => { if (c.supportEmail) { el.href = "mailto:" + c.supportEmail; el.textContent = c.supportEmail; } });
   document.querySelectorAll("[data-app]").forEach(el => { if (c.appUrl) el.href = c.appUrl; });
+  if ($("year")) $("year").textContent = new Date().getFullYear();
+
+  /* Paddle checkout */
+  const isPlaceholder = v => !v || /REPLACE_ME|PASTE_|x{6,}/i.test(v);
+  let paddleReady = false;
+  if (window.Paddle && !isPlaceholder(c.paddleToken)) {
+    try {
+      if (c.paddleEnv === "sandbox") Paddle.Environment.set("sandbox");
+      Paddle.Initialize({
+        token: c.paddleToken,
+        checkout: { settings: { successUrl: location.origin + "/success.html" } }
+      });
+      paddleReady = true;
+    } catch (err) {
+      console.error("Paddle failed to initialise:", err);
+    }
+  }
   document.querySelectorAll("[data-buy]").forEach(el => {
-    el.href = c.paymentLink || "#";
+    el.href = "#";
     el.addEventListener("click", e => {
-      if (!c.paymentLink || c.paymentLink.includes("REPLACE_ME")) {
-        e.preventDefault(); alert("Checkout is not configured yet. Add your payment link in config.js.");
+      e.preventDefault();
+      if (!paddleReady || isPlaceholder(c.paddlePriceId)) {
+        alert("Checkout is not configured yet. Add your Paddle token and price ID in config.js.");
+        return;
       }
+      Paddle.Checkout.open({ items: [{ priceId: c.paddlePriceId, quantity: 1 }] });
     });
   });
-  if ($("year")) $("year").textContent = new Date().getFullYear();
 
   /* Hero clock */
   const h = $("hHand"), m = $("mHand"), s = $("sHand"), dig = $("heroTime");
