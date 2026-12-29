@@ -1,42 +1,60 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1020"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%23ef4444%22/%3E%3C/svg%3E"><link rel="stylesheet" href="styles.css">
-<title>ClockCam — Record your reactions while you watch</title>
-<meta name="description" content="ClockCam records your camera while you watch videos. Private, on-device, one-time $2.99.">
-<meta property="og:title" content="ClockCam"><meta property="og:description" content="Watch. React. Record. One-time $2.99, yours for life.">
-</head><body><div class="wrap"><nav><a class="brand" href="index.html"><i></i>ClockCam</a><div><a class="link" href="index.html#faq">FAQ</a><a class="link" href="privacy.html">Privacy</a></div></nav>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0f19"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%23ff3b30%22/%3E%3C/svg%3E"><link rel="stylesheet" href="styles.css">
+<title>ClockCam — Record audio or video with a live clock</title>
+<meta name="description" content="ClockCam records audio or video on your iPhone behind a live clock. Auto-saves every 15 minutes, recovers interrupted sessions, keeps everything on your device. One-time $2.99.">
+<meta property="og:title" content="ClockCam"><meta property="og:description" content="Record audio or video with a live clock. One-time $2.99, yours for life.">
+</head><body><div class="wrap"><nav><a class="brand" href="index.html"><i></i>ClockCam</a><div><a class="link" href="index.html#demo">Demo</a><a class="link" href="index.html#faq">FAQ</a><a class="link" href="privacy.html">Privacy</a></div></nav>
 <header class="hero">
-<h1>Watch. React.<br>Record.</h1>
-<p class="lead">ClockCam plays your video and records your camera at the same time. Your recordings stay on your device.</p>
-<a class="btn" data-buy href="#">Get ClockCam — <span data-cfg="price">$2.99</span></a>
-<p class="small">One-time payment · Lifetime access · No subscription</p>
+<svg class="clock" viewBox="0 0 100 100" role="img" aria-label="Live clock">
+<circle cx="50" cy="50" r="47" fill="rgba(128,140,170,.08)" stroke="rgba(128,140,170,.35)" stroke-width="1"/>
+<g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".8"><line x1="50.0" y1="13.0" x2="50.0" y2="5.0"/><line x1="70.0" y1="15.4" x2="72.5" y2="11.0"/><line x1="84.6" y1="30.0" x2="89.0" y2="27.5"/><line x1="87.0" y1="50.0" x2="95.0" y2="50.0"/><line x1="84.6" y1="70.0" x2="89.0" y2="72.5"/><line x1="70.0" y1="84.6" x2="72.5" y2="89.0"/><line x1="50.0" y1="87.0" x2="50.0" y2="95.0"/><line x1="30.0" y1="84.6" x2="27.5" y2="89.0"/><line x1="15.4" y1="70.0" x2="11.0" y2="72.5"/><line x1="13.0" y1="50.0" x2="5.0" y2="50.0"/><line x1="15.4" y1="30.0" x2="11.0" y2="27.5"/><line x1="30.0" y1="15.4" x2="27.5" y2="11.0"/></g>
+<line id="hHand" x1="50" y1="50" x2="50" y2="27" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+<line id="mHand" x1="50" y1="50" x2="50" y2="15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+<line id="sHand" x1="50" y1="57" x2="50" y2="10" stroke="#ff3b30" stroke-width="1" stroke-linecap="round"/>
+<circle cx="50" cy="50" r="2.6" fill="#ff3b30"/></svg>
+<div class="heroTime"><span class="dot"></span><span id="heroTime">--:--:--</span></div>
+<h1>Record anything.<br>Know exactly when.</h1>
+<p class="lead">ClockCam records audio or video on your iPhone behind a clean live clock. It keeps going for hours and your recordings stay on your phone.</p>
+<a class="btn" data-buy href="#">Get ClockCam · <span data-cfg="price">$2.99</span></a>
+<p class="small">One-time payment · Lifetime access · No account</p>
 </header>
 
+<section id="demo" aria-labelledby="dh"><div class="head"><h2 id="dh">See it in action</h2>
+<div class="arrows"><button type="button" id="prev" aria-label="Previous demo">←</button><button type="button" id="next" aria-label="Next demo">→</button></div></div>
+<div class="demos" id="demos"></div>
+<noscript><p class="small">Enable JavaScript to see the demos.</p></noscript>
+</section>
+
 <section aria-labelledby="f"><h2 id="f">What it does</h2><div class="grid">
-<div class="card"><b>🎬 Play any video</b><p>Open a video from Files or Photos, or a website that allows embedding (for example, YouTube).</p></div>
-<div class="card"><b>📷 Record your camera</b><p>Front or back camera, optional microphone, live preview and a recording timer.</p></div>
-<div class="card"><b>⬇ Save to your device</b><p>Save each recording as MP4 or WebM, depending on your browser.</p></div>
-<div class="card"><b>📱 Install like an app</b><p>Add it to your Home Screen. No account and no sign-up.</p></div>
+<div class="card"><b>🕰️ Clock recording screen</b><p>An analogue and digital clock with the date stays on screen the whole time you record.</p></div>
+<div class="card"><b>🎙️ Audio or 🎥 video</b><p>Record voice only, or video with the front or back camera at 720p or 1080p.</p></div>
+<div class="card"><b>⏱️ Made for long sessions</b><p>Saves a new part every 15 minutes with no gaps, and keeps the screen awake while you record.</p></div>
+<div class="card"><b>🛟 Crash recovery</b><p>Saves every second as you record. If something interrupts a session, ClockCam recovers it the next time you open it.</p></div>
+<div class="card"><b>🌙 Calm controls</b><p>Pause and resume, dim the screen, and the controls hide themselves. The red recording dot always stays visible.</p></div>
+<div class="card"><b>☁️ Save anywhere</b><p>Play, rename, share, download or delete recordings, or save them all to iCloud Drive at once.</p></div>
 </div></section>
 
 <section aria-labelledby="h"><h2 id="h">How it works</h2><ol class="steps">
-<li><b>Buy once.</b> Pay securely through our payment provider.</li>
-<li><b>Open ClockCam.</b> You get your access link right after checkout and by email.</li>
-<li><b>Press record and play.</b> Then save the recording to your device.</li>
+<li><b>Buy once.</b> Pay securely with Stripe.</li>
+<li><b>Open ClockCam in Safari.</b> Your access link appears after checkout and arrives by email. Tap <b>Share → Add to Home Screen</b>.</li>
+<li><b>Tap the red button.</b> Allow the microphone (and camera for video), and you're recording.</li>
 </ol></section>
 
 <section id="pricing" aria-labelledby="p"><h2 id="p">Pricing</h2><div class="price">
 <div class="amt"><span data-cfg="price">$2.99</span> <span>once</span></div>
-<ul><li>Lifetime access to ClockCam</li><li>All future updates included</li><li>No ads, no tracking, no account</li><li>14-day refund guarantee</li></ul>
+<ul><li>Lifetime access to ClockCam</li><li>All future updates included</li><li>No ads, no tracking, no account</li><li>Recordings never leave your phone</li><li>14-day refund guarantee</li></ul>
 <a class="btn" data-buy href="#">Buy now</a>
 <p class="small" style="margin-top:14px">Payments are processed by Stripe. We never see or store your card details.</p>
 </div></section>
 
 <section id="faq" aria-labelledby="q"><h2 id="q">FAQ</h2>
-<details><summary>Are my recordings uploaded anywhere?</summary><p>No. Recording happens in your browser and files are saved only to your device. We never receive your video or audio.</p></details>
-<details><summary>Does it record the video I'm watching?</summary><p>No. ClockCam records only your camera and, if you turn it on, your microphone. It does not capture the video or sound being played.</p></details>
-<details><summary>What do I need?</summary><p>An up-to-date browser with camera support (Safari on iPhone/iPad, Chrome, Edge or Firefox) and permission to use your camera.</p></details>
-<details><summary>Why won't some websites play?</summary><p>Some websites don't allow embedding in other apps. Those can't play inside ClockCam, but local videos always work.</p></details>
-<details><summary>Any tips for iPhone and iPad?</summary><p>Keep ClockCam open and the screen unlocked while recording. Switching apps or entering fullscreen can interrupt the camera on iOS.</p></details>
-<details><summary>Is it really a one-time payment?</summary><p>Yes. Pay <span data-cfg="price">$2.99</span> once. There's no subscription and no renewal.</p></details>
+<details><summary>Where are my recordings stored?</summary><p>On your phone, inside ClockCam's browser storage. Nothing is uploaded to us. Clearing Safari's website data or deleting the app also deletes your recordings, so save the important ones to Files or iCloud.</p></details>
+<details><summary>How long can I record?</summary><p>As long as your phone's storage and battery allow. ClockCam saves a new part every 15 minutes, so each file stays manageable and a problem never costs you the whole session.</p></details>
+<details><summary>What happens if the app or my phone crashes?</summary><p>ClockCam saves your recording every second while it records. The next time you open it, any interrupted session is recovered and marked "recovered".</p></details>
+<details><summary>Can I lock my phone or switch apps while recording?</summary><p>Keep ClockCam open on screen. It keeps the display awake, and you can dim it with the Dim button. Locking the phone or switching apps may stop the recording on iOS.</p></details>
+<details><summary>What do I need?</summary><p>An iPhone or iPad running iOS 14.3 or later with Safari. It also works in modern desktop browsers that support recording.</p></details>
+<details><summary>Is it really a one-time payment?</summary><p>Yes. You pay <span data-cfg="price">$2.99</span> once. There's no subscription and no renewal.</p></details>
 <details><summary>Can I get a refund?</summary><p>Yes, within 14 days of purchase. See our <a href="refund.html">refund policy</a>.</p></details>
 </section>
-<footer><div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a data-mail href="#">Contact</a></div><div>© <span id="year"></span> <span data-cfg="businessName">ClockCam</span></div></footer><script src="config.js"></script><script src="site.js"></script></div></body></html>
+<footer><div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a data-mail href="#">Contact</a></div><div>© <span id="year"></span> <span data-cfg="businessName">ClockCam</span></div></footer><script src="config.js"></script><script src="site.js"></script></div>
+<dialog id="lightbox" aria-label="Demo viewer"><div id="lbBody"></div><div class="lbBar"><span id="lbCap"></span><button type="button" id="lbClose">Close</button></div></dialog>
+</body></html>

@@ -1,24 +1,23 @@
 # ClockCam website
 
-Static sales site for ClockCam. One-time $2.99 purchase. Built for GitHub Pages.
+Static sales site for ClockCam. One-time $2.99 purchase, built for GitHub Pages.
 
-## Set up (about 10 minutes)
-1. **Create a payment link.** In Stripe (test mode), create a product "ClockCam" at a one-time price of $2.99. Create a Payment Link, and under **After payment** choose *Don't show confirmation page* and redirect to
-   `https://<username>.github.io/<repo>/success.html`
-2. **Edit `config.js`:** paste the payment link, app URL, support email, business name and country.
-3. **Publish:** push these files to a repo, then go to **Settings → Pages → Deploy from a branch → main / root**.
-4. **Test:** buy with Stripe test card `4242 4242 4242 4242`, any future date, any CVC.
+## 1. Add your demo media (5 slots)
+- Put files in `media/` named `demo1.mp4` ... `demo5.mp4` or `.jpg/.png/.webp`.
+- Edit `demos` in `config.js` to change file names, captions, or `fit` ("cover" or "contain").
+- A slot shows a dashed placeholder until its file exists. Videos autoplay muted and on loop. Tap a slot to open it larger.
+- Best results: portrait iPhone screen recordings (9:19.5), MP4 (H.264), under 10 MB each.
+  (A .mov from iPhone may not play in Chrome; export it as MP4.)
 
-## Files
-| File | Purpose |
-|---|---|
-| index.html | Landing page, features, pricing, FAQ |
-| privacy.html / terms.html / refund.html | Legal pages |
-| success.html | Post-checkout thank-you page with app link |
-| config.js | All editable settings |
-| styles.css / site.js | Styling and config wiring |
+## 2. Payment (Stripe test mode)
+Create the product "ClockCam" at a one-time price of $2.99, then a Payment Link. Under **After payment**, redirect to
+`https://<username>.github.io/<repo>/success.html`. Paste the link into `config.js`.
+
+## 3. Publish
+Push to GitHub, then go to **Settings → Pages → Deploy from a branch → main / root**.
+Test with card `4242 4242 4242 4242`, any future date and any CVC.
 
 ## Before going live
-- GitHub Pages is fully public, so `success.html` and the app URL can be found without paying. For real sales, deliver access through Stripe (send the link in the receipt or a confirmation email) or a licence key check, and host the app somewhere not publicly linked.
-- Review the legal pages with a qualified adviser for your country.
-- Switch the Stripe link from test mode to live mode.
+- GitHub Pages is public, so `success.html` and the app URL can be reached without paying. For real sales, deliver access through Stripe (link in the receipt or email) or a licence key, and don't link the app publicly.
+- Replace the support email, business name and country. Have someone qualified review the legal pages.
+- Switch the Stripe link to live mode.
