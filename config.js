@@ -13,10 +13,10 @@ window.CLOCKCAM = {
      Leave src empty "" to show an empty placeholder.
      fit: "cover" fills the phone frame (best for portrait); "contain" shows the whole image. */
   demos: [
-    { src: "media/demo1.mp4", caption: "The clock screen while recording", fit: "cover" },
-    { src: "media/demo2.jpg", caption: "Audio or video, front or back camera", fit: "cover" },
+    { src: "media/demo1.png", caption: "The clock screen while recording", fit: "cover" },
+    { src: "media/demo2.png", caption: "Audio or video, front or back camera", fit: "cover" },
     { src: "media/demo3.jpg", caption: "Your recordings, saved in parts", fit: "cover" },
-    { src: "media/demo4.jpg", caption: "Save all to iCloud in one tap", fit: "cover" },
-    { src: "media/demo5.mp4", caption: "Pause, dim and auto-hiding controls", fit: "cover" }
+    { src: "media/demo4.png", caption: "Save all to iCloud in one tap", fit: "cover" },
+    { src: "media/demo5.png", caption: "Pause, dim and auto-hiding controls", fit: "cover" }
   ]
 };
