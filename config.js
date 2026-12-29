@@ -1,9 +1,13 @@
 /* ClockCam site settings. Edit these values only. */
 window.CLOCKCAM = {
   price: "$2.99",
-  // Stripe Payment Link (test mode while testing, e.g. https://buy.stripe.com/test_...)
-  paymentLink: "https://buy.stripe.com/test_REPLACE_ME",
-  appUrl: "https://YOUR-APP-URL/",          // where buyers open the app
+
+  /* Paddle checkout. Sandbox values while testing; switch all three to live values at launch. */
+  paddleEnv: "sandbox",                       // "sandbox" or "live"
+  paddleToken: "test_b6ff555ccdfcfdf1adb702ff0a2",       // client-side token (test_… sandbox / live_… live)
+  paddlePriceId: "pri_01mb10a7credssn2x25r9ahgd8",   // ClockCam $2.99 one-time price
+
+  appUrl: "https://YOUR-APP-URL/",            // where buyers open the app (shown on success.html)
   businessName: "ClockCam",
   supportEmail: "maestro.ns@icloud.com",
   country: "Mauritius",
@@ -20,3 +24,4 @@ window.CLOCKCAM = {
     { src: "media/demo5.jpg", caption: "Pause, dim and auto-hiding controls", fit: "contain" }
   ]
 };
+
